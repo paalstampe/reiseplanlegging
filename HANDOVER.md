@@ -71,7 +71,7 @@ starter på vanlig plass.
 ## Språk: norsk og engelsk
 Bryteren `NO / EN` står til høyre i brødsmulene. Valget huskes i nettleseren under nøkkelen `byguider-sprak`
 (samme som byguidene og stam.pe, så valget følger med mellom appene) og speiles i adressen som `?lang=en`.
-Standard er norsk. Lenken «stam.pe» i brødsmulene går til `/?lang=en` på engelsk.
+Standard er norsk. Lenken «Hjem» («Home») i brødsmulene går til stam.pe, og til `/?lang=en` på engelsk.
 - Faste tekster: `TEKST` i `reisekart_mal.html` (norsk og engelsk side om side), elementer merket med
   `data-t`, `data-t-aria` og `data-t-title` fylles av `oversettDom()`.
 - Innhold: `en` i `reisemal/<ID>.json` (`land`, `sted`, `kategori`, `merknad`, `kilde`), og `en` ved siden av `no` i hver måned og hvert vindu;
@@ -132,7 +132,7 @@ Se NOTES.md (Status nå og Åpne spørsmål).
   VNM → VNM-N, VNM-C og VNM-S (Nord, Sentral, Sør); BRA-NE → BRA-RIO (Rio de Janeiro) og BRA-NE (Nordøstkysten); USA-WC → USA-CA (California)
   og USA-NW (Nordvest, Seattle); USA-CHS slått inn i USA-SOR (Sørstatene); IDN-ROT slått inn i IDN-KOM (Nusa Tenggara). Komma → «og» for CHN, EGY, NPL og BWA.
   Ønskelisten har nå 44 reisemål.
-- Brødsmuler øverst i sidepanelet («stam.pe / Reiseplanlegging», stam.pe lenker til landingssiden) erstatter kickeren «Reisekalender · 40 reisemål» – samme stil som i byguidene.
+- Brødsmuler øverst i sidepanelet («Hjem / Reiseplanlegging», Hjem lenker til stam.pe) erstatter kickeren «Reisekalender · 40 reisemål» – samme stil som i byguidene. Lenkene er kobberfarget med understrek og har større trykkflate (12.12.2026: før sto det «stam.pe» i dempet grått, og folk fant ikke tilbake).
 - Sidepanelet på desktop (04.10.2026): hele panelet ruller (ett rullefelt, listen har ikke eget), tellerlinjen «N av 40 grønne …» ligger fast øverst. Alternativet med kompakte filtre (månedene på én rad osv.) ble prøvd på grenen `sidepanel-kompakt`, men ikke valgt.
 
 ## Neste steg
