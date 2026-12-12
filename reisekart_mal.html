@@ -56,11 +56,14 @@ html, body { margin:0; height:100%; background:var(--papir); color:var(--tekst);
   background:var(--papir); display:flex; flex-direction:column; overflow:hidden; }
 .sidebar-head { padding:30px 32px 14px; }
 .kicker { margin:0 0 10px; font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--dempet); }
-/* Brødsmuler: stam.pe / Reiseplanlegging (samme som i byguidene) */
+/* Brødsmuler: Hjem / Reiseplanlegging (samme som i byguidene) */
 .smuler { margin:0 0 12px; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--dempet);
   display:flex; flex-wrap:wrap; align-items:baseline; }
-.smuler a { color:var(--dempet); text-decoration:none; }
-@media (hover: hover) and (pointer: fine) { .smuler a:hover { color:var(--aksent); } }
+/* Lenkene skal se klikkbare ut (understrek i kobber), og trykkflaten er større enn teksten */
+.smuler a { color:var(--aksent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, var(--aksent) 45%, transparent); padding:12px 6px; margin:-12px -6px; }
+@media (hover: hover) and (pointer: fine) { .smuler a:hover { color:var(--aksent-hover); text-decoration-color:currentColor; } }
+.smuler a:focus-visible { outline:1px solid var(--aksent); outline-offset:-5px; }
 .smuler [aria-current] { color:var(--tekst); }
 .smule-skille { margin:0 8px; color:var(--kant); font-weight:400; }
 /* Språkvalg NO / EN til høyre i brødsmulene (samme som byguidene og stam.pe) */
@@ -274,7 +277,7 @@ ul.hend { margin:0; padding-left:16px; font-size:13px; line-height:1.45; }
   <aside class="sidebar">
     <div class="sidebar-head">
       <nav class="smuler" data-t-aria="duErHer" aria-label="Du er her">
-        <a href="/" id="hjem">stam.pe</a><span class="smule-skille">/</span><span aria-current="page" data-t="app">Reiseplanlegging</span>
+        <a href="/" id="hjem" data-t="hjem">Hjem</a><span class="smule-skille">/</span><span aria-current="page" data-t="app">Reiseplanlegging</span>
         <span class="sprakvalg" role="group" data-t-aria="sprak"><button type="button" data-sprak="no" lang="no">NO</button><span class="smule-skille">/</span><button type="button" data-sprak="en" lang="en">EN</button></span>
       </nav>
       <h1 class="tittel" id="tittel">Hvor er det best i oktober?</h1>
@@ -347,7 +350,7 @@ function lesSprak() {
 let SPRAK = lesSprak();
 const TEKST = {
   no: {
-    tittel: "Reisekart", app: "Reiseplanlegging", duErHer: "Du er her", sprak: "Språk",
+    tittel: "Reisekart", app: "Reiseplanlegging", hjem: "Hjem", duErHer: "Du er her", sprak: "Språk",
     hvor: m => `Hvor er det best i ${m}?`,
     ingress: "Velg måned. Grønt betyr samlet score 4,0 eller mer, mørkegrønt 4,4 eller mer. Grønn ring: toppsesong for opplevelsen (5), men været trekker ned.",
     maned: "Måned", arEtikett: "År (for høytider og festivaler)", ar: "År", region: "Region",
@@ -375,7 +378,7 @@ const TEKST = {
     kartFeil: m => `Kartet kunne ikke lastes (${m}). Listen til venstre virker som vanlig.`
   },
   en: {
-    tittel: "Travel map", app: "Travel planning", duErHer: "You are here", sprak: "Language",
+    tittel: "Travel map", app: "Travel planning", hjem: "Home", duErHer: "You are here", sprak: "Language",
     hvor: m => `Where to go in ${m}?`,
     ingress: "Pick a month. Green means an overall score of 4.0 or more, dark green 4.4 or more. Green ring: peak season for the experience (5), but the weather pulls it down.",
     maned: "Month", arEtikett: "Year (for holidays and festivals)", ar: "Year", region: "Region",
