@@ -837,12 +837,12 @@ function visKartFeil(e) {
 
 // Touch (mobil/nettbrett): ingen hover-tooltip, trykk åpner detaljkortet, egen pinch/pan med fart etter slipp
 // og dobbelttrykk for å zoome inn – som MapLibre i byguidene.
-// Mus (PC): tooltip etter kort pause i hover, klikk åpner detaljkortet og skjuler tooltip; hjul og styreflate zoomer trinnløst.
+// Mus (PC): tooltip etter kort pause i hover, museknapp ned skjuler tooltip, klikk åpner detaljkortet; hjul og styreflate zoomer trinnløst.
 const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 // PC med både mus og berøringsskjerm (vanlig på Windows): musen styrer som på PC, men fingrene får samme
 // pinch/pan som på touch. Uten dette zoomet ikke pinch i det hele tatt (ECharts har bare roam: "move").
 const OGSA_TOUCH = !TOUCH && (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
-const HOVER_FORSINKELSE = 400;   // ms før tooltip vises på PC
+const HOVER_FORSINKELSE = 500;   // ms før tooltip vises på PC
 const ZOOM_MIN = 1, ZOOM_MAX = 12;
 const ZOOM_TID = 250;            // ms for animert zoom (knapper, dobbelttrykk)
 const GLI_TID = 325;             // tidskonstant (ms) for farten som dør ut etter at fingeren slipper
@@ -949,7 +949,9 @@ function initKart() {
   // ECharts tillater ikke setOption midt i en handling, så grensen settes rett etterpå (før neste tegning).
   kart.on("georoam", () => queueMicrotask(holdInnenfor));
   let ned = null;   // PC: klikk etter at kartet er dratt skal ikke telle
-  zr.on("mousedown", e => { ned = [e.offsetX, e.offsetY]; });
+  // Tooltipen skjules alt når knappen trykkes ned, så den ikke dukker opp midt i et klikk.
+  // Den kommer ikke tilbake før pekeren har vært over en annen prikk (settHover reagerer bare på nytt navn).
+  zr.on("mousedown", e => { ned = [e.offsetX, e.offsetY]; skjulTip(); });
   zr.on("click", e => {
     if (Date.now() - sisteGestus < 350) return;   // fingeren slapp etter zoom/panorering – ikke et trykk
     if (ned && Math.hypot(e.offsetX - ned[0], e.offsetY - ned[1]) > 5) return;
