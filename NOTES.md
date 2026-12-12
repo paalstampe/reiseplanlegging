@@ -6,8 +6,10 @@ Eldre status per dato og eldre beslutninger ligger i ARKIV.md (lastes ikke autom
 
 ## Status nå
 
-Sist oppdatert: 20. november 2026.
+Sist oppdatert: 12. desember 2026.
 
+- 12.12.: hover-kortet på PC skjules når museknappen trykkes ned og kommer ikke tilbake for samme prikk; forsinkelsen er 500 ms (PR #68).
+  Før kunne kortet dukke opp rett før et klikk, og da så det ut som en feil.
 - 12.12.: Brødsmulene sier «Hjem» / «Home» i stedet for «stam.pe», og lenkene er kobberfarget med understrek og større trykkflate (byguider PR #138, reiseplanlegging PR #67). Folk fant ikke tilbake til forsiden.
 - 20.11.: tilbakeknappen (Android, sveip tilbake, nettleserens ←) lukker detaljkortet i stedet for å forlate siden (PR #63);
   likt i byguidene (`tilbakeLukker`, se «Felles med byguidene» i HANDOVER).
@@ -63,6 +65,7 @@ Sist oppdatert: 20. november 2026.
 
 ## Beslutningslogg
 
+- 2026-12-12: Hover-kortet beholder hele innholdet (årsstripe, delscorer, tekst). Et lite merke med bare navn og score ble prøvd og forkastet fordi det viste for lite. Å fjerne hover helt ble også vurdert, men da må man klikke for å se noe. Problemet var timingen, så det ble løst med skjuling ved museknapp ned.
 - 2026-11-20: Et åpent kort er et eget steg i nettleserhistorikken (`kort` i history.state), så tilbakeknappen på Android lukker kortet i stedet for å forlate siden. Lukkes kortet på annen måte, går siden ett steg tilbake så historikken ikke fylles opp.
 - 2026-11-20: PC med mus og berøringsskjerm får touch-styringen i tillegg til musestyringen, med touch-hendelsene stoppet før ECharts. Å la ECharts ta én finger og vår kode ta pinch ble forkastet: overgangen 1→2 fingre ville gitt to som panorerer samtidig.
 - 2026-11-16: På mobil (stående) starter kartet under statuslinja (`.app` padding-top = safe-area-inset-top, `html` scroll-padding-top). Med viewport-fit=cover lå kartet under klokka, og iOS 26 Safari demper det området, inkludert +-knappen. Gjort likt i byguidene og reiseplanleggingen.
