@@ -150,10 +150,17 @@ html, body { margin:0; height:100%; background:var(--papir); color:var(--tekst);
 .til-lista { display:none; }
 .kart-feil { position:absolute; left:20px; top:20px; max-width:360px; padding:12px 14px; background:var(--kort); border:1px solid var(--kant); font-size:13px; color:var(--dempet); }
 
-/* Hover-merke (ECharts tooltip): bare navn og score – detaljene kommer ved klikk */
-.tt { display:flex; align-items:center; gap:10px; max-width:260px; white-space:normal; font-family:'Work Sans', system-ui, sans-serif; color:var(--tekst); }
-.tt-navn { margin:0; font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:16px; line-height:1.2; }
-.tt-meta { margin:2px 0 0; font-size:12px; color:var(--dempet); }
+/* Hover-kort (ECharts tooltip) */
+.tt { width:300px; white-space:normal; font-family:'Work Sans', system-ui, sans-serif; color:var(--tekst); }
+.tt-navn { margin:0; font-family:'Playfair Display', Georgia, serif; font-weight:500; font-size:19px; line-height:1.2; }
+.tt-meta { margin:4px 0 0; font-size:12px; color:var(--dempet); }
+.tt-rad { display:flex; align-items:center; gap:10px; margin-top:10px; padding-top:9px; border-top:1px solid var(--kant-lys); }
+.tt-deler { font-size:12px; color:var(--dempet); line-height:1.5; font-variant-numeric:tabular-nums; }
+.tt-deler b { color:var(--tekst); font-weight:600; }
+.tt-notat { margin:8px 0 0; font-size:13px; line-height:1.45; }
+.tt-hend { margin:8px 0 0; font-size:12px; line-height:1.45; color:var(--aksent); }
+.tt-varsel { margin:8px 0 0; font-size:12px; line-height:1.4; color:var(--varsel); }
+.tt-hint { margin:8px 0 0; font-size:11px; color:var(--dempet); }
 
 /* Mini-årsstripe */
 .strip { display:grid; grid-template-columns:repeat(12, 1fr); gap:2px; margin-top:10px; }
@@ -362,7 +369,8 @@ const TEKST = {
     teller: (g, n, m) => `${g} av ${n} grønne i ${m}`,
     tomt: m => `Ingen reisemål over 4,0 i ${m} for dette utvalget.`,
     hendelse: "Hendelse", hoytid: "Høytid", toppsesong: "Toppsesong", reiserad: "Sjekk reiseråd", score: "score",
-    klima: "Klima", opplevelse: "Opplevelse", trengsel: "Trengsel/pris", tmaks: "T maks", nedborStor: "Nedbør",
+    bestM: "Best", braM: "Bra", ingenM: "Ingen måneder over 4,0", klikk: "klikk for detaljer",
+    klima: "Klima", opplevelse: "Opplevelse", trengsel: "Trengsel/pris", tmaks: "T maks", nedbor: "nedbør", nedborStor: "Nedbør",
     manedscore: "Månedsscore", samlet: "samlet", aaret: a => `Året ${a} – klikk en måned`, uker: "Uker", uke: "u", ukeLang: "uke",
     hendDenne: "Hendelser denne måneden", hendEllers: a => `Hendelser ellers i ${a}`,
     kilde: "Klimakilde", lukk: "Lukk",
@@ -389,7 +397,8 @@ const TEKST = {
     teller: (g, n, m) => `${g} of ${n} green in ${m}`,
     tomt: m => `No destinations above 4.0 in ${m} for this selection.`,
     hendelse: "Event", hoytid: "Holiday", toppsesong: "Peak season", reiserad: "Check travel advice", score: "score",
-    klima: "Climate", opplevelse: "Experience", trengsel: "Crowds/price", tmaks: "Max temp", nedborStor: "Rain",
+    bestM: "Best", braM: "Good", ingenM: "No months above 4.0", klikk: "click for details",
+    klima: "Climate", opplevelse: "Experience", trengsel: "Crowds/price", tmaks: "Max temp", nedbor: "rain", nedborStor: "Rain",
     manedscore: "Month score", samlet: "overall", aaret: a => `${a} – click a month`, uker: "Weeks", uke: "w", ukeLang: "week",
     hendDenne: "Events this month", hendEllers: a => `Other events in ${a}`,
     kilde: "Climate source", lukk: "Close",
@@ -536,11 +545,28 @@ function stripHtml(d, knapp) {
   }).join("");
   return `<div class="strip">${celler}</div><div class="strip-akse">${t("mnd").map(x => `<span>${x[0]}</span>`).join("")}</div>`;
 }
+const besteManeder = d => {
+  const p = aarsprofil(d, state.ar);
+  const b = p.map((s, i) => [s, i]).filter(([s]) => s >= BESTE - EPS).map(([, i]) => t("mnd")[i]);
+  const g = p.map((s, i) => [s, i]).filter(([s]) => s >= GOD - EPS).map(([, i]) => t("mnd")[i]);
+  return b.length ? `${t("bestM")}: ${b.join(", ")}` : g.length ? `${t("braM")}: ${g.join(", ")}` : t("ingenM");
+};
+
 function tooltipHtml(d) {
   const r = beregn(d, state.mnd, state.ar);
-  return `<div class="tt"><span class="score ${klasse(r.snitt)}">${fmt(r.snitt)}</span>
-    <div><p class="tt-navn">${esc(navn(d))}</p>
-    <p class="tt-meta">${esc(tekst(d, "kategori") || kortRegion(d.region))} · ${t("mndLang")[state.mnd]}${toppMerke(d, r)}</p></div></div>`;
+  const [k, o, tp, T, N] = d.m[state.mnd], txt = mndTekst(d, state.mnd);
+  const hend = r.hend.map(w => `${w[4] > 0 ? "+" : "−"}${desimal(String(Math.abs(w[4])))} ${esc(vinduTekst(w))}`).join("<br>");
+  return `<div class="tt">
+    <p class="tt-navn">${esc(navn(d))}</p>
+    <p class="tt-meta">${esc(tekst(d, "kategori") || kortRegion(d.region))} · ${t("mndLang")[state.mnd]} ${state.ar}${toppMerke(d, r)}</p>
+    <div class="tt-rad"><span class="score ${klasse(r.snitt)}">${fmt(r.snitt)}</span>
+      <span class="tt-deler">${t("klima")} <b>${k}</b> · ${t("opplevelse")} <b>${o}</b> · ${t("trengsel")} <b>${tp}</b><br>${T == null ? "" : `${t("tmaks")} <b>${desimal(String(T))} °C</b>`}${N == null ? "" : ` · ${t("nedbor")} <b>${Math.round(N)} mm</b>`}</span></div>
+    <p class="tt-notat">${esc(txt)}</p>
+    ${hend ? `<p class="tt-hend">${hend}</p>` : ""}
+    ${erVarsel(d) ? `<p class="tt-varsel">${esc(tekst(d, "merknad"))}</p>` : ""}
+    ${stripHtml(d, false)}
+    <p class="tt-hint">${besteManeder(d)} · ${t("klikk")}</p>
+  </div>`;
 }
 
 function detaljHtml(d) {
@@ -811,12 +837,12 @@ function visKartFeil(e) {
 
 // Touch (mobil/nettbrett): ingen hover-tooltip, trykk åpner detaljkortet, egen pinch/pan med fart etter slipp
 // og dobbelttrykk for å zoome inn – som MapLibre i byguidene.
-// Mus (PC): lite navnemerke etter kort pause i hover, skjules ved museknapp ned; klikk åpner detaljkortet; hjul og styreflate zoomer trinnløst.
+// Mus (PC): tooltip etter kort pause i hover, museknapp ned skjuler tooltip, klikk åpner detaljkortet; hjul og styreflate zoomer trinnløst.
 const TOUCH = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 // PC med både mus og berøringsskjerm (vanlig på Windows): musen styrer som på PC, men fingrene får samme
 // pinch/pan som på touch. Uten dette zoomet ikke pinch i det hele tatt (ECharts har bare roam: "move").
 const OGSA_TOUCH = !TOUCH && (navigator.maxTouchPoints > 0 || "ontouchstart" in window);
-const HOVER_FORSINKELSE = 500;   // ms før hover-merket vises på PC
+const HOVER_FORSINKELSE = 500;   // ms før tooltip vises på PC
 const ZOOM_MIN = 1, ZOOM_MAX = 12;
 const ZOOM_TID = 250;            // ms for animert zoom (knapper, dobbelttrykk)
 const GLI_TID = 325;             // tidskonstant (ms) for farten som dør ut etter at fingeren slipper
@@ -880,7 +906,7 @@ function initKart() {
     },
     tooltip: {
       show: !TOUCH, trigger: "item", triggerOn: "none", confine: true, enterable: false,
-      backgroundColor: css("--kort"), borderColor: css("--kant"), borderWidth: 1, padding: [8, 12],
+      backgroundColor: css("--kort"), borderColor: css("--kant"), borderWidth: 1, padding: [14, 16],
       extraCssText: "box-shadow:none;border-radius:2px;",
       formatter: p => { const d = DATA.dest.find(x => x.id === p.name); return d ? tooltipHtml(d) : ""; }
     },
