@@ -8,6 +8,7 @@ Eldre status per dato og eldre beslutninger ligger i ARKIV.md (lastes ikke autom
 
 Sist oppdatert: 20. november 2026.
 
+- 12.12.: Brødsmulene sier «Hjem» / «Home» i stedet for «stam.pe», og lenkene er kobberfarget med understrek og større trykkflate (byguider PR #138, reiseplanlegging PR #67). Folk fant ikke tilbake til forsiden.
 - 20.11.: tilbakeknappen (Android, sveip tilbake, nettleserens ←) lukker detaljkortet i stedet for å forlate siden (PR #63);
   likt i byguidene (`tilbakeLukker`, se «Felles med byguidene» i HANDOVER).
 - 20.11.: pinch, dra og dobbelttrykk virker på PC med både mus og berøringsskjerm (`OGSA_TOUCH`, PR #64). Før zoomet pinch ikke der.
