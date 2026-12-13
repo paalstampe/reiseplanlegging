@@ -113,7 +113,7 @@ const kortet = side => side.evaluate(() => {
   await side.mouse.move(x, y, { steps: 3 });
   await side.waitForTimeout(ms + 300);
   await side.mouse.down();
-  await side.waitForTimeout(500);   // ECharts toner kortet ut på 0,4 s
+  await side.waitForTimeout(50);   // kortet har ingen uttoning (transitionDuration og hideDelay: 0)
   sjekk('museknapp ned skjuler kortet', (await kortet(side)) === null, await kortet(side));
   await side.mouse.up();
   await side.waitForTimeout(300);
