@@ -63,6 +63,8 @@ Les aldri genererte eller store filer hele: `index.html` (~700 KB, generert), `R
 - Kartvisning i nettleserpanelet: `settVisning(zoom, [lon, lat])` med javascript_tool hopper rett til et utsnitt (samme som `kart=` over).
 - Test samspill (hover, klikk, trykk, pinch) med Playwright, også på mobilbredde. zrender krever
   mousedown/mouseup før click.
+  Endres hover-kortet eller klikk på prikkene (tooltipHtml, settHover, skjulTip, HOVER_FORSINKELSE), kjør `.claude/hovertest.sh [url] [ID] [mork] [bilde=fil.png]`:
+  forsinkelse, skjuling ved museknapp ned, klikk til detaljkort og ingen hover på touch, med OK/FEIL per sjekk.
   Endres kartbevegelsen (touchRoam, hjulZoom, animerZoom, zoomRundt), kjør `.claude/bevegelsestest.sh [url]`: hjul, knapper,
   pinch, glid og dobbelttrykk i Chromium og WebKit, med OK/FEIL per sjekk.
 - UI-endringer: kjør `.claude/axe.sh <url> [bredde høyde] [js=<kode>]` før fletting (axe-core via Playwright, lys og mørk modus).
