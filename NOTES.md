@@ -6,10 +6,11 @@ Eldre status per dato og eldre beslutninger ligger i ARKIV.md (lastes ikke autom
 
 ## Status nå
 
-Sist oppdatert: 12. desember 2026.
+Sist oppdatert: 13. desember 2026.
 
-- 12.12.: hover-kortet på PC skjules når museknappen trykkes ned og kommer ikke tilbake for samme prikk; forsinkelsen er 500 ms (PR #68).
-  Før kunne kortet dukke opp rett før et klikk, og da så det ut som en feil.
+- 12.–13.12.: hover-kortet på PC skjules straks når museknappen trykkes ned (uten uttoning) og kommer ikke tilbake for samme prikk; forsinkelsen er 500 ms (PR #68, #70).
+  `.claude/hovertest.sh` tester hover og klikk (PR #69).
+  Før kunne kortet dukke opp rett før et klikk og bli stående, og da så det ut som en feil.
 - 12.12.: Brødsmulene sier «Hjem» / «Home» i stedet for «stam.pe», og lenkene er kobberfarget med understrek og større trykkflate (byguider PR #138, reiseplanlegging PR #67). Folk fant ikke tilbake til forsiden.
 - 20.11.: tilbakeknappen (Android, sveip tilbake, nettleserens ←) lukker detaljkortet i stedet for å forlate siden (PR #63);
   likt i byguidene (`tilbakeLukker`, se «Felles med byguidene» i HANDOVER).
