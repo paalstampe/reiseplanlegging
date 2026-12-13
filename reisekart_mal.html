@@ -905,7 +905,7 @@ function initKart() {
       emphasis: { disabled: true }, select: { disabled: true }, silent: true, label: { show: false }
     },
     tooltip: {
-      show: !TOUCH, trigger: "item", triggerOn: "none", confine: true, enterable: false,
+      show: !TOUCH, trigger: "item", triggerOn: "none", confine: true, enterable: false, transitionDuration: 0, hideDelay: 0,   // kortet skal være borte idet museknappen går ned
       backgroundColor: css("--kort"), borderColor: css("--kant"), borderWidth: 1, padding: [14, 16],
       extraCssText: "box-shadow:none;border-radius:2px;",
       formatter: p => { const d = DATA.dest.find(x => x.id === p.name); return d ? tooltipHtml(d) : ""; }
